@@ -1,0 +1,36 @@
+{
+  "id": "clawcall",
+  "name": "ClawCall",
+  "version": "1.0.0",
+  "description": "Place real US +1 phone calls from OpenClaw via ClawCall's hosted OAuth MCP server. Navigates phone menus, waits on hold, speaks 25 languages, and returns transcripts.",
+  "categories": [
+    "voice"
+  ],
+  "activation": {
+    "onStartup": false
+  },
+  "reload": {
+    "turnHandover": true
+  },
+  "uiCapabilities": [],
+  "recommendedPrompts": [
+    "Check my ClawCall plan and remaining trial calls without placing a call.",
+    "Call the pharmacy and ask whether my prescription is ready for pickup.",
+    "Call the restaurant and reserve a table for two at 7 PM this Friday."
+  ],
+  "skills": [
+    "./skills/clawcall"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  },
+  "mcpServers": {
+    "clawcall": {
+      "url": "https://api.clawcall.dev/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "description": "ClawCall hosted remote MCP server for real US +1 phone calls using OAuth 2.1 with PKCE."
+    }
+  }
+}
