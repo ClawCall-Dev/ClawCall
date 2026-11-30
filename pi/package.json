@@ -1,0 +1,47 @@
+{
+  "name": "@clawcall/pi",
+  "version": "1.0.0",
+  "description": "Pi coding agent extension for ClawCall: place real US +1 phone calls via ClawCall's hosted OAuth MCP server with local US/+1 safety guards and confirmation prompts.",
+  "type": "module",
+  "license": "MIT",
+  "author": "ClawCall <support@clawcall.dev> (https://clawcall.dev)",
+  "homepage": "https://clawcall.dev/for-agents",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClawCall-Dev/ClawCall.git",
+    "directory": "pi"
+  },
+  "bugs": {
+    "url": "https://github.com/ClawCall-Dev/ClawCall/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "clawcall",
+    "phone-calls",
+    "voice",
+    "voice-agent",
+    "telephony",
+    "mcp"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/clawcall.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  },
+  "files": [
+    "extensions/",
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.0.0"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "@clawcall/pi-durable",
+  "version": "1.0.0",
+  "description": "Crash-safe, suspendable ClawCall voice-calling extension for persistent Pi Durable agents (Node, Bun, Cloudflare Durable Objects).",
+  "type": "module",
+  "license": "MIT",
+  "author": "ClawCall <support@clawcall.dev> (https://clawcall.dev)",
+  "homepage": "https://clawcall.dev/for-agents",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClawCall-Dev/ClawCall.git",
+    "directory": "pi-durable"
+  },
+  "bugs": {
+    "url": "https://github.com/ClawCall-Dev/ClawCall/issues"
+  },
+  "keywords": [
+    "pi-durable",
+    "persistent-agent",
+    "durable-execution",
+    "clawcall",
+    "phone-calls",
+    "voice",
+    "voice-agent",
+    "telephony"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@earendil-works/chord": ">=1.7.0",
+    "@earendil-works/pi-durable": ">=1.7.0",
+    "@earendil-works/pi-schema": ">=1.7.0"
+  },
+  "devDependencies": {
+    "@earendil-works/chord": "1.7.0",
+    "@earendil-works/pi-ai": "1.7.0",
+    "@earendil-works/pi-durable": "1.7.0",
+    "@earendil-works/pi-schema": "1.7.0",
+    "typescript": "^5.8.3"
+  }
+}
