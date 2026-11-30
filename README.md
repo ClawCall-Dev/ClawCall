@@ -83,6 +83,8 @@ Current details: [clawcall.dev/pricing](https://clawcall.dev/pricing).
 
 ## Plugins in this repository
 
+- **Pi Coding Agent (`@clawcall/pi`):** Native Pi extension in [`pi/`](./pi) registering ClawCall's hosted OAuth MCP server (`https://api.clawcall.dev/mcp`), local US +1 destination guard, interactive confirmation, `/clawcall` command, and bundled skill. Install via `pi install npm:@clawcall/pi` or load directly with `pi -e ./pi/extensions/clawcall.ts`.
+- **Pi Durable persistent agents (`@clawcall/pi-durable`):** Crash-safe, suspendable extension in [`pi-durable/`](./pi-durable) for `@earendil-works/pi-durable` (Node, Bun, Cloudflare Durable Objects) with `activateClawCallAgent()`, `replay: "unsafe"` on call writes, `ToolPark` sleeping waits (`clawcall_wait_for_call`), and `ClawCallCallSignal` webhook wakeups.
 - **OpenClaw and ClawHub:** Native OpenClaw plugin (`@clawcall-dev/clawcall`) in [`openclaw/`](./openclaw) declaring ClawCall's hosted OAuth MCP server (`https://api.clawcall.dev/mcp`) and bundled skill. Install via `openclaw plugins install @clawcall-dev/clawcall`.
 - **Hermes Agent:** Hermes marketplace plugin in [`hermes/`](./hermes), merged into [NousResearch/hermes-agent#160168](https://github.com/NousResearch/hermes-agent/pull/160168).
 - **Claude and Claude Code:** Claude plugin bundle in [`claude/`](./claude) declaring the hosted OAuth MCP server.
