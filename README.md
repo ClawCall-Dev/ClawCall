@@ -1,6 +1,9 @@
 # ClawCall: phone calls for AI agents
 
-ClawCall is a remote MCP server that lets an AI agent make real phone calls. Add one URL to ChatGPT, Claude, Cursor, Codex, Grok Build or any MCP client, sign in, and your agent can call a US number, get through the phone menu, wait on hold, talk to whoever answers, and bring back the outcome and transcript.
+[![ClawCall MCP connector](https://glama.ai/mcp/connectors/io.github.ClawCall-Dev/clawcall/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ClawCall-Dev/clawcall)
+[![ClawCall MCP server](https://glama.ai/mcp/servers/ClawCall-Dev/ClawCall/badge)](https://glama.ai/mcp/servers/ClawCall-Dev/ClawCall)
+
+ClawCall is a remote MCP server that lets an AI agent make real phone calls. Add one URL to ChatGPT, Claude, Cursor, Codex, Grok Build, OpenClaw, Hermes Agent, or any MCP client, sign in, and your agent can call a US number, get through the phone menu, wait on hold, talk to whoever answers, and bring back the outcome and transcript.
 
 ```text
 https://api.clawcall.dev/mcp
@@ -80,7 +83,11 @@ Current details: [clawcall.dev/pricing](https://clawcall.dev/pricing).
 
 ## Plugins in this repository
 
-The Cursor and Grok Bot plugin source is in [`cursor/`](./cursor). The Grok Build plugin source is in [`grok/`](./grok). Its official xAI marketplace submission is tracked in [xai-org/plugin-marketplace#336](https://github.com/xai-org/plugin-marketplace/pull/336).
+- **OpenClaw and ClawHub:** Native OpenClaw plugin (`@clawcall-dev/clawcall`) in [`openclaw/`](./openclaw) declaring ClawCall's hosted OAuth MCP server (`https://api.clawcall.dev/mcp`) and bundled skill. Install via `openclaw plugins install @clawcall-dev/clawcall`.
+- **Hermes Agent:** Hermes marketplace plugin in [`hermes/`](./hermes), merged into [NousResearch/hermes-agent#160168](https://github.com/NousResearch/hermes-agent/pull/160168).
+- **Claude and Claude Code:** Claude plugin bundle in [`claude/`](./claude) declaring the hosted OAuth MCP server.
+- **Cursor and Grok Bot:** Cursor plugin source in [`cursor/`](./cursor) with `.cursor-plugin/marketplace.json`.
+- **Grok Build:** Grok Build plugin source in [`grok/`](./grok), submitted in [xai-org/plugin-marketplace#336](https://github.com/xai-org/plugin-marketplace/pull/336).
 
 ## Agent skill
 
@@ -132,6 +139,8 @@ The [`mcp/`](./mcp) directory contains the legacy `@clawcall/mcp` stdio package 
 - [Documentation](https://clawcall.dev/docs)
 - [For AI agents](https://clawcall.dev/for-agents)
 - [Hosted MCP endpoint](https://api.clawcall.dev/mcp)
+- [Glama MCP connector](https://glama.ai/mcp/connectors/io.github.ClawCall-Dev/clawcall)
+- [Glama MCP server listing](https://glama.ai/mcp/servers/ClawCall-Dev/ClawCall)
 - [Published ClawHub skill](https://clawhub.ai/clawcall-dev/skills/clawcall-dev)
 - [Privacy policy](https://clawcall.dev/privacy)
 - [Terms of service](https://clawcall.dev/terms)
