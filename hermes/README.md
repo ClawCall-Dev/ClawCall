@@ -1,47 +1,79 @@
 # ClawCall plugin for Hermes Agent
 
-ClawCall gives Hermes Agent real US +1 phone calling without a Twilio, Bland, or Vapi account. It exposes nine `clawcall_*` tools over ClawCall's REST API (`https://api.clawcall.dev`, using `CLAWCALL_API_KEY` read through Hermes's `agent.secret_scope.get_secret`) or remote MCP (`https://api.clawcall.dev/mcp`, OAuth 2.1 with PKCE).
+ClawCall gives Hermes Agent a real US +1 phone line without a Twilio, Bland, or Vapi account. Hermes reaches it through ClawCall's hosted MCP server (`https://api.clawcall.dev/mcp`, OAuth 2.1, Streamable HTTP). There Hermes places a call with `place_call`, stays on it with `track_call`, and answers the phone agent's questions while the other side waits.
 
-Free trial: 30 calls or 30 minutes, whichever comes first, no credit card required. Paid plans: $8.99/mo Unlimited (outbound calls), $14.99/mo Unlimited Reserve (private caller-ID number), $18.99/mo Unlimited Reserve Plus (adds inbound answering on that number). Fair use applies; no bulk or automated outreach. US +1 numbers only. 25 languages. One outbound call at a time per account. No SMS.
+This plugin adds no tools and holds no credentials. It adds two things on top of the MCP server:
 
-## Safety and privacy design
+- a `pre_tool_call` hook that checks every ClawCall tool call before Hermes sends it, and
+- the `clawcall` skill, which teaches Hermes the call loop.
 
-- **Hermes approval gate (`pre_tool_call`):** `clawcall_place_call`, `clawcall_hangup_call`, and `clawcall_update_call_settings` return Hermes `{"action": "approve", ...}` directives showing every detail of the call (number, recipient, goal, authority, facts it may share, questions, calling line, hand-off contacts and voicemail message) with a `rule_key` that hashes the whole request, so approve-for-session never covers a call that differs in any field, and fail closed when nobody can approve. `allowed_numbers` limits both the destination and every hand-off contact, refuses the call if any entry is not a valid US +1 number, and is required for unattended scheduled (cron) runs, which cannot dial outside it. Read tools (`clawcall_get_balance`, `clawcall_get_call`, `clawcall_get_call_transcript`, `clawcall_list_calls`, `clawcall_get_recording`, `clawcall_get_call_settings`) run without write approval.
-- **Strict US +1, emergency, and premium-rate guard:** `validate_us_phone_number` runs locally before any request and accepts only valid US +1 NANP numbers (`+1XXXXXXXXXX`). It refuses international country codes (`+44`, `+91`, etc.), non-US +1 regions (Canada and Caribbean NANP area codes), invalid area/exchange codes (`+10XX`, `+11XX`), emergency or N11 service numbers (`911`, `988`, `211`-`811`, `+1911`), and premium-rate numbers (`900`, `976`).
-- **Scoped secret access (Hermes Rule 11):** Secrets are read through `agent.secret_scope.get_secret` rather than bare `os.environ` or local credential files, keeping multi-profile Hermes setups isolated.
-- **Zero local transcript storage:** The plugin never writes transcripts, call recordings, phone numbers, or keys to local files, caches, or logs. Captured transcript evidence is returned directly in tool output only. On ClawCall's servers, recordings are deleted after 10 minutes and transcripts after 7 days.
-- **Zero external runtime dependencies:** Built purely on the Python 3 standard library (`urllib.request`, `json`, `re`, `hashlib`, `dataclasses`). No shell commands, child processes, telemetry, or self-updater.
+Free trial: 30 calls or 30 minutes, whichever comes first, no credit card required. Paid plans: $8.99/mo Unlimited (outbound calls), $14.99/mo Unlimited Reserve (adds your own number), $18.99/mo Unlimited Reserve Plus (also answers calls to that number). Fair use applies; no bulk or automated outreach. US +1 numbers only. 42 languages. One outbound call at a time per account.
+
+## Setup
+
+1. Install and enable the plugin: `hermes plugins install clawcall`, then make sure `clawcall` is listed under `plugins.enabled` in `~/.hermes/config.yaml`.
+2. Add ClawCall's MCP server to `~/.hermes/config.yaml`:
+
+   ```yaml
+   mcp_servers:
+     clawcall:
+       url: "https://api.clawcall.dev/mcp"
+       auth: oauth
+       trust: untrusted
+   ```
+
+3. Run `hermes mcp login clawcall` and sign in to ClawCall in the browser. Hermes keeps the token under `$HERMES_HOME/mcp-tokens/` and refreshes it.
+4. Start a new session. The ClawCall tools appear as `mcp__clawcall__place_call`, `mcp__clawcall__track_call`, and so on.
+
+Business accounts with texting add a second server, `clawcall-business`, at `https://api.clawcall.dev/mcp/business` with the same `auth` and `trust`, and run `hermes mcp login clawcall-business`. The plugin checks both server names by default.
+
+### Why `trust: untrusted`
+
+With `trust: untrusted`, Hermes itself asks before each ClawCall tool call, even if this plugin is turned off or fails to load. For read tools and `track_call` you can answer that prompt with **Always**, so Hermes stops asking for them. The plugin still asks, with every detail of the call, before each `place_call` and `hangup_call`, because its prompt is keyed to the exact request. In unattended runs (cron, no one at the terminal), `untrusted` makes Hermes refuse every ClawCall tool. Leave `trust` out (it defaults to `full`) if you want only the plugin's prompts.
+
+## Settings
+
+Set these under `plugins.entries.clawcall.settings` in `~/.hermes/config.yaml`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `require_approval` | `true` | Ask before `place_call`, `hangup_call`, and every other tool that changes something. Turning it off keeps the number checks and the cron refusals. |
+| `allowed_numbers` | `[]` | US +1 numbers ClawCall may dial or hand a call to. Empty means any US number, after approval. An entry that is not a valid US +1 number refuses every call, so a typo never lifts the limit. |
+| `mcp_servers` | `[clawcall, clawcall-business]` | The names you gave ClawCall's MCP servers in `mcp_servers` (case does not matter). The hook checks only tools from these servers, so list every name you use for ClawCall. |
+
+## What the hook checks
+
+The hook runs on every tool from the named servers. Hermes names MCP tools `mcp__<server>__<tool>`; the hook also accepts the older `mcp_<server>_<tool>` form.
+
+- **`place_call`**: the destination, the calling line and every hand-off number (including a legacy `bridge_number`) must be valid US +1 numbers written as `+1XXXXXXXXXX` (Hermes sends the arguments as written, so the prompt shows exactly what is dialed). Non-US numbers (other country codes, Canada and the Caribbean), emergency and N11 numbers (911, 988, 211 to 811), and premium-rate numbers (900, 976) are refused before anything is sent. Every number must be in `allowed_numbers` when that list is set. Then Hermes asks, showing the number, the recipient, the goal, what the call may commit to, the facts it may share, its questions, the calling line, each hand-off contact, the voicemail instruction and whether live lookups are on. The approval key hashes the whole request, so "approve for this session" never covers a call that differs in any field.
+- **`hangup_call`** and every other tool that changes something (call settings, contacts and groups, business lines, texts, webhooks): Hermes asks first, showing the arguments.
+- **`track_call`** and read tools (`get_balance`, `get_call`, `get_call_transcript`, `list_calls`, `get_recording`, `get_call_settings`, `get_calling_guide`, contact and thread lookups) run without the plugin's prompt. Replies through `track_call` answer questions inside a call you already approved.
+- **Unattended runs**: in a scheduled (cron) run nobody can approve, so the hook refuses `place_call` to any number outside `allowed_numbers`, and refuses `hangup_call` and every other tool that changes something. With `require_approval` on, a call to an allowed number still goes through Hermes's approval gate, which follows your `approvals.cron_mode` setting (deny by default).
+
+Hermes treats a hook that errors or times out, and an approval prompt nobody answers, as a refusal. Hermes skips approval prompts in YOLO mode or with `approvals.mode: off`; the number checks and cron refusals still apply. The hook checks the arguments as the model wrote them, so another plugin that rewrites tool arguments after it is outside what it checks.
+
+## Calls, recordings and transcripts
+
+The phone agent says it is an AI when asked. `get_recording` returns a temporary recording link; once it expires, the tool returns `recording_link_expired`, and the transcript stays readable through `get_call_transcript`. The plugin writes nothing to disk: no transcripts, recordings, numbers or tokens. Tokens are stored by Hermes's own MCP login.
+
+Texting exists only on ClawCall business lines, through the business server. The personal server (`/mcp`) has no texting tools.
 
 ## Third-party service disclosure
 
-ClawCall is a third-party calling service at `https://clawcall.dev`. When enabled, call requests, destination numbers, and call settings are sent over HTTPS to `https://api.clawcall.dev` (or `https://api.clawcall.dev/mcp`). Write actions go through Hermes's approval gate, non-US/emergency/premium-rate numbers are refused before dialing, unattended cron runs fail closed outside `allowed_numbers`, and no transcripts or recordings are saved locally. ClawCall deletes recordings after 10 minutes and transcripts after 7 days, makes no HIPAA, PCI, or SOC 2 compliance claims, and identifies itself as an AI when asked on a call.
+ClawCall is a third-party calling service at `https://clawcall.dev`. Hermes sends destination numbers, call instructions, replies during calls, and settings changes over HTTPS to `https://api.clawcall.dev/mcp` (and `/mcp/business` if you add it), signed in with OAuth. Calls are billed to your ClawCall account. ClawCall makes no HIPAA, PCI, or SOC 2 compliance claims. The plugin uses only the Python 3 standard library and runs no shell commands, child processes, telemetry, or self-updater.
 
-## Remote MCP instead of the plugin
+## Tests
 
-To use ClawCall's hosted MCP server without installing this plugin, add it to `~/.hermes/config.yaml` with `trust: untrusted`, so Hermes asks before every call, hang-up and settings change:
-
-```yaml
-mcp_servers:
-  clawcall:
-    url: "https://api.clawcall.dev/mcp"
-    auth: oauth
-    trust: untrusted
-```
-
-Then run `hermes mcp login clawcall` once and start a new session.
-
-## Local setup and testing
-
-Run the full offline unit test suite (zero network calls, standard library only):
+Run the offline unit tests (no network, standard library plus PyYAML for the catalog check):
 
 ```bash
 python3 -m unittest discover -s hermes/test -v
 ```
 
-Validate with the official Hermes catalog admission tool before submitting a PR to `NousResearch/hermes-agent`:
+Validate with the Hermes catalog admission tool before submitting to `NousResearch/hermes-agent`:
 
 ```bash
 hermes plugins validate hermes --install-deps
 ```
 
-See [LISTING.md](./LISTING.md) for the complete Hermes Marketplace listing copy and submission steps for `NousResearch/hermes-agent/plugin-catalog/clawcall.yaml`.
+See [LISTING.md](./LISTING.md) for the marketplace listing and submission steps.

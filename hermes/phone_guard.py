@@ -137,15 +137,6 @@ NON_US_NANP_AREA_CODES: frozenset[str] = (
 _SEPARATOR_RE = re.compile(r"[\s().-]+")
 
 
-class PhoneValidationError(ValueError):
-    """Raised when a phone number fails the US +1 or emergency-number guard."""
-
-    def __init__(self, code: str, message: str) -> None:
-        super().__init__(message)
-        self.code = code
-        self.message = message
-
-
 @dataclass(frozen=True)
 class PhoneValidationResult:
     valid: bool
@@ -216,7 +207,7 @@ def validate_us_phone_number(
         )
 
     national_digits = compact[2:]
-    if not national_digits.isdigit() or len(national_digits) != 10:
+    if not re.fullmatch(r"[0-9]{10}", national_digits):
         return PhoneValidationResult(
             valid=False,
             code="invalid_phone",
@@ -280,13 +271,3 @@ def validate_us_phone_number(
 
     return PhoneValidationResult(valid=True, normalized=f"+1{national_digits}")
 
-
-def assert_us_phone_number(phone: object, *, field_name: str = "to") -> str:
-    """Validate and return normalized +1XXXXXXXXXX string, or raise PhoneValidationError."""
-    result = validate_us_phone_number(phone, field_name=field_name)
-    if not result.valid or result.normalized is None:
-        raise PhoneValidationError(
-            result.code or "invalid_phone",
-            result.error or f"{field_name}: Invalid US +1 phone number.",
-        )
-    return result.normalized
