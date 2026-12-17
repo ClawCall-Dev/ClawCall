@@ -49,7 +49,7 @@ Never ask a call recipient for the recipient's own card details, SSN or other go
 
 For passwords, live one-time codes and full payment-card numbers, prefer loop-in or a private consult so the value is spoken live instead of written into the request, where it would be stored.
 
-Use the live guide's loop-in fields for live codes and decisions the user needs to make. If the user cannot join, report the remaining step instead of guessing or making an unauthorized decision. Plan for one loop-in per call. By default the agent steps out when the user joins. Recording and transcription after they join depend on the account setting.
+Use the live guide's loop-in fields for live codes and decisions the user needs to make. If the user cannot join, report the remaining step instead of guessing or making an unauthorized decision. By default the agent steps out when the user joins. Three-way loop-in (beta) lets the agent stay and invite someone again. Use it only on explicit request or by saved preference. During parallel conversations, keep the private callback separate from the main call. Check join and leave events and clarify conflicting answers when speakers overlap. Recording and transcription after they join depend on the account setting.
 
 ## Setup guides and remote MCP
 
