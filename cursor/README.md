@@ -4,7 +4,7 @@ This plugin connects Cursor and Grok Bot to ClawCall's hosted MCP server at `htt
 
 ## What it does
 
-- Places real calls to US phone numbers, works phone menus, and waits on hold.
+- Places real calls to US and Canadian phone numbers, works phone menus, and waits on hold.
 - Talks to whoever answers and reports the outcome, with the transcript and a temporary recording link when available.
 - Rings the user's verified phone and connects them into the call when only they can continue (one-time codes, payments, identity checks).
 - Lists call history, ends active calls, and shows plan or trial usage.

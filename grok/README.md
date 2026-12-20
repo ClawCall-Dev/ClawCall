@@ -4,7 +4,7 @@ This plugin connects Grok Build to ClawCall's OAuth-protected hosted MCP server.
 
 ## Capabilities
 
-- Place outbound calls to US phone numbers with complete call instructions.
+- Place outbound calls to US and Canadian phone numbers with complete call instructions.
 - Navigate phone menus and hold queues.
 - Bridge the user into a live call when a person is reached.
 - Poll call status and retrieve outcomes, transcripts, and temporary recording URLs.
@@ -29,7 +29,7 @@ OAuth discovery, authorization, token exchange, and revocation are published thr
 
 ## Safety and scope
 
-Phone calls have real-world effects. Grok should confirm consequential instructions and decision boundaries before calling. The connector currently supports US phone numbers only.
+Phone calls have real-world effects. Grok should confirm consequential instructions and decision boundaries before calling. The connector currently supports US and Canadian phone numbers only.
 
 ## Links
 

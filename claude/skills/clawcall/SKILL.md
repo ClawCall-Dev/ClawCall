@@ -1,6 +1,6 @@
 ---
 name: clawcall
-description: Use when the user wants Claude to place a real US +1 phone call, navigate phone menus, wait on hold, speak in one of 25 languages, leave voicemail, loop the user into a live call, manage ClawCall voice or inbound reserved-number settings, or check recent calls and transcripts. Not for SMS, email, or non-US numbers.
+description: Use when the user wants Claude to place a real US or Canadian phone call, navigate phone menus, wait on hold, speak in one of 42 languages, leave voicemail, loop the user into a live call, manage ClawCall voice or inbound reserved-number settings, or check recent calls and transcripts. Not for SMS, email, or non-US numbers.
 version: 1.0.0
 homepage: https://clawcall.dev
 license: MIT
@@ -8,13 +8,13 @@ license: MIT
 
 # ClawCall
 
-ClawCall gives Claude a real US +1 phone line through the connected `clawcall` OAuth MCP server (`https://api.clawcall.dev/mcp`). No Twilio, Bland, or Vapi account or API key is needed.
+ClawCall gives Claude a real US phone line through the connected `clawcall` OAuth MCP server (`https://api.clawcall.dev/mcp`). No Twilio, Bland, or Vapi account or API key is needed.
 
 ## Before dialing
 
-1. Confirm the destination US +1 number, who you are calling, the goal, and what decisions the voice agent may make.
+1. Confirm the destination US or Canadian +1 number, who you are calling, the goal, and what decisions the voice agent may make.
 2. Call `get_calling_guide` when you need the current structured call fields or examples before calling `place_call`.
-3. Never dial non-US numbers, emergency numbers (`911`, `988`), or N11 service codes.
+3. Never dial numbers outside the US and Canada, emergency numbers (`911`, `988`), or N11 service codes.
 4. For passwords, one-time codes, or full payment-card numbers, use live loop-in (`handoff`) so the user speaks the value directly instead of storing it in the call brief.
 
 ## During and after a call
@@ -26,7 +26,7 @@ ClawCall gives Claude a real US +1 phone line through the connected `clawcall` O
 
 ## Service limits and pricing
 
-- US +1 phone numbers only (no Canada or international numbers). No SMS.
-- 25 spoken languages. One outbound call at a time per account.
+- US and Canadian +1 phone numbers only. No SMS.
+- 42 spoken languages. One outbound call at a time per account.
 - Free trial of 30 calls or 30 minutes, whichever comes first, no card required. Paid flat monthly plans start at $8.99/mo Unlimited, $14.99/mo Unlimited Reserve, and $18.99/mo Unlimited Reserve Plus. Fair use applies; no bulk or automated outreach.
 - Recordings delete 10 minutes after a call ends and transcripts delete 7 days after a call ends. ClawCall identifies itself as an AI when asked on a call.

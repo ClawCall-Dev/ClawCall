@@ -39,7 +39,7 @@ Test safely without placing a call:
 
 - **Free trial:** 30 calls or 30 minutes, whichever comes first, no credit card required.
 - **Paid plans:** $8.99/mo Unlimited, $14.99/mo Unlimited Reserve (private US caller ID), $18.99/mo Unlimited Reserve Plus (adds AI inbound answering).
-- **Limits:** US +1 numbers only, 25 spoken languages, one outbound call at a time per account, fair use applies, no SMS.
+- **Limits:** US +1 numbers only, 42 spoken languages, one outbound call at a time per account, fair use applies, no SMS.
 - **Privacy:** Authorizing `clawcall` sends destination numbers, call instructions, and settings to `https://api.clawcall.dev/mcp`. The extension stores no transcripts or recordings on disk. Recordings delete after 10 minutes and transcripts delete after 7 days on ClawCall's servers.
 
 For persistent, crash-resilient agents built on `@earendil-works/pi-durable`, see [`@clawcall/pi-durable`](../pi-durable).

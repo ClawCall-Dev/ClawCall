@@ -1,7 +1,7 @@
 ---
 name: clawcall
 description: >-
-  Use when the user wants Grok to place a US phone call, call a business, handle
+  Use when the user wants Grok to place a US or Canadian phone call, call a business, handle
   hold or phone menus, confirm/reschedule/cancel/book/follow up, reach a real
   person, leave voicemail, connect the user into a live call, or configure inbound
   answering and passthrough via ClawCall.
@@ -10,7 +10,7 @@ homepage: https://clawcall.dev
 
 # ClawCall
 
-ClawCall places real US phone calls for the signed-in user through the hosted MCP
+ClawCall places real US and Canadian phone calls for the signed-in user through the hosted MCP
 at `https://api.clawcall.dev/mcp` (OAuth 2.1). The server owns the request format
 and workflows, so read its guide instead of relying on this file for field details.
 
@@ -59,4 +59,4 @@ and workflows, so read its guide instead of relying on this file for field detai
 
 - Hosted MCP uses OAuth. Never ask for or invent an API key.
 - Preserve any `action.url` in errors verbatim.
-- US numbers only.
+- US and Canadian numbers only.

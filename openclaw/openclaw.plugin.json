@@ -2,7 +2,7 @@
   "id": "clawcall",
   "name": "ClawCall",
   "version": "1.0.0",
-  "description": "Place real US +1 phone calls from OpenClaw via ClawCall's hosted OAuth MCP server. Navigates phone menus, waits on hold, speaks 25 languages, and returns transcripts.",
+  "description": "Place real US and Canadian phone calls from OpenClaw via ClawCall's hosted OAuth MCP server. Navigates phone menus, waits on hold, speaks 42 languages, and returns transcripts.",
   "categories": [
     "voice"
   ],
@@ -30,7 +30,7 @@
       "url": "https://api.clawcall.dev/mcp",
       "transport": "streamable-http",
       "auth": "oauth",
-      "description": "ClawCall hosted remote MCP server for real US +1 phone calls using OAuth 2.1 with PKCE."
+      "description": "ClawCall hosted remote MCP server for real US and Canadian phone calls using OAuth 2.1 with PKCE."
     }
   }
 }

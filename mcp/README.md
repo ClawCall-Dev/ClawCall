@@ -3,9 +3,9 @@
 > [!IMPORTANT]
 > **Legacy local transport.** New integrations should use ClawCall's hosted OAuth MCP connector at `https://api.clawcall.dev/mcp`. This stdio package remains available for existing local/API-key installations, but it is not the connector submitted to the official xAI marketplace.
 
-MCP server wrapping the ClawCall REST API for AI-powered US phone calls.
+MCP server wrapping the ClawCall REST API for AI-powered phone calls to US and Canadian numbers.
 
-ClawCall places real outbound phone calls in the US (+1 only). This package is a stdio
+ClawCall places real outbound phone calls to US and Canadian +1 numbers. This package is a stdio
 MCP server that exposes the ClawCall REST contract as tools any MCP host (Claude Code,
 Claude Desktop, Cursor, Windsurf) can call. It is a stateless client over the public API
 at `https://api.clawcall.dev` — it imports nothing from the ClawCall server.
