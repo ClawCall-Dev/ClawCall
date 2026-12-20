@@ -31,7 +31,7 @@ If the tools exist but a call fails with a sign-in error, ask the user to run `h
 2. Call `place_call` with `to`, `recipient`, `on_behalf_of`, `goal`, `authority`, `delegation: true` and `handoff: {"enabled": true}`. Write every phone number as `+1XXXXXXXXXX` with no spaces or punctuation. Use `handoff: {"enabled": false}` only when the user should not be rung. Put everything the call needs in `facts` and `questions`: the phone agent knows only what the request holds. Unless the user turned approvals off, Hermes shows them every field and asks before the call is placed.
 3. Call `track_call` with the returned `call_id` right away, and call it again after every result until the event is `ended`:
    - `waiting`: call `track_call` again.
-   - `request`: the phone agent is asking you something while the other side waits. Check your tools or files for a few seconds, then call `track_call` with `reply: {"request_id": "...", "text": "..."}`. Put the answer first and keep names, numbers and dates exact. Approve only what the user approved. If you need the user, send `"final": false` first, ask them, then reply with the same `request_id`.
+   - `request`: the phone agent is asking you something while the other side waits. Aim to reply within ~10 seconds: keep tool or file lookups focused, and do not run heavy multi-step work (such as store audits, full inbox scans, file edits, or deep research) while someone waits on the line. Acknowledge heavy work in a fast reply and run it after the call ends, because a slow turn blocks `track_call` and queues later requests. Call `track_call` with `reply: {"request_id": "...", "text": "..."}`, put the answer first, keep names, numbers and dates exact, and approve only what the user approved. Only send `"final": false` first (then ask the user and send their answer with the same `request_id`) when they are actively watching chat and can reply within ~15 to 20 seconds; otherwise tell the phone agent to loop the user in (if enabled) or note the details and follow up after the call.
    - `taken_over`: a person has the call now. Stop answering; keep calling `track_call` only to learn when it ends.
    - `superseded`: another `track_call` owns this call. Stop here.
    - `ended`: stop calling `track_call`.
@@ -39,13 +39,22 @@ If the tools exist but a call fails with a sign-in error, ask the user to run `h
 
 Replies on `track_call` run without a prompt: they answer questions inside a call the user already approved.
 
+## Inbound calls
+
+On Reserve Plus or business lines, read `get_calling_guide` with `topic: "inbound"` and `call_format: "structured"` (and `topic: "webhooks"` with `call_format: "structured"` if using webhooks) before setting up incoming answering.
+
+- Live lookups (`lookups: true` on a contact group) require an active listener connected via MCP Events (`inbound_call.started`) or a webhook (`connect_webhook` handling `call.started`) that calls `track_call` right away when a call arrives and has real access to the tools or memory it needs (never a stub that replies with a canned fallback).
+- If no live listener is running, set `lookups: false` on each answering contact group (not `Passthrough`) with `save_group` so incoming callers are not kept waiting on unanswered lookups.
+- Keep inbound lookup replies under ~10 seconds too, and defer multi-step tasks to after the call.
+
 ## Other tools
 
 - `get_balance`: plan and remaining trial allowance. Safe to call without placing a call.
 - `get_call`, `list_calls`, `get_call_transcript`: call state and history.
 - `get_recording`: a temporary recording link. Once it expires the tool returns `recording_link_expired`; the transcript stays readable.
 - `hangup_call`: ends a call. Hermes asks first.
-- `get_call_settings`, `update_call_settings`: saved voice and inbound answering settings. Changes ask first.
+- `get_call_settings`, `update_call_settings`: saved outbound voice, time zone, and loop-in preference (`handoff_mode`). Changes ask first.
+- `list_groups`, `save_group` (and `list_lines`, `update_line` on business lines): inbound answering settings per contact group. Changes ask first.
 
 ## Limits
 
