@@ -72,7 +72,7 @@ export default function clawcallExtension(pi: PiExtensionAPI): void {
     url: CLAWCALL_MCP_URL,
     protocol: "2026-07-28",
     description:
-      "Place real US +1 phone calls, navigate phone menus, wait on hold, speak 25 languages, loop the user in, and return transcripts.",
+      "Place real US +1 phone calls, navigate phone menus, wait on hold, speak 42 languages, loop the user in, and return transcripts.",
   });
 
   pi.on("tool_call", async (event, ctx) => {

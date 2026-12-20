@@ -37,5 +37,5 @@ If your host bridges ClawCall webhooks into Pi Durable, set `waitMode: "signal"`
 
 - **Free trial:** 30 calls or 30 minutes, whichever comes first, no credit card required.
 - **Paid plans:** $8.99/mo Unlimited, $14.99/mo Unlimited Reserve (private US caller ID), $18.99/mo Unlimited Reserve Plus (adds AI inbound answering).
-- **Limits:** US +1 numbers only, 25 spoken languages, one outbound call at a time per account, fair use applies, no SMS.
+- **Limits:** US +1 numbers only, 42 spoken languages, one outbound call at a time per account, fair use applies, no SMS.
 - **Privacy:** Sends destination numbers, call instructions, and settings over HTTPS to `https://api.clawcall.dev` (`redirect: "error"`). Recordings delete after 10 minutes and transcripts after 7 days on ClawCall's servers.

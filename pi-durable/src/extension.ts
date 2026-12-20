@@ -357,7 +357,7 @@ export function createClawCallExtension(options: ClawCallExtensionOptions): Exte
 
   const promptSection = section("clawcall", () =>
     [
-      "ClawCall gives this persistent agent a real US +1 phone line (25 spoken languages, one outbound call at a time, no SMS, no non-US numbers).",
+      "ClawCall gives this persistent agent a real US +1 phone line (42 spoken languages, one outbound call at a time, no SMS, no non-US numbers).",
       "After calling clawcall_place_call, use clawcall_wait_for_call to park durably until the call completes instead of busy-polling.",
       "Crash recovery rule: clawcall_place_call is not replay-safe. If it returns an interrupted error after a restart, call clawcall_list_calls first to check whether the call already started before dialing again.",
       "Always verify whether the errand succeeded from captured transcript evidence, not from phone-network outcome alone.",
