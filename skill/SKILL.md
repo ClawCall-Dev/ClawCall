@@ -1,6 +1,6 @@
 ---
 name: clawcall
-description: Use when the user wants an AI agent to place a US phone call, call a business, handle hold or phone menus, confirm/reschedule/cancel/book/follow up/check an order, reach a real person, leave voicemail, connect the user into a live call, configure ClawCall voice/personality/profile or inbound reserved-number answering, poll received inbound calls, or link a ClawCall API key. Not for SMS, email, or international calls.
+description: Use when the user wants an AI agent to place a phone call to a US or Canadian number, call a business, handle hold or phone menus, confirm/reschedule/cancel/book/follow up/check an order, reach a real person, leave voicemail, connect the user into a live call, configure ClawCall voice/personality/profile or inbound reserved-number answering, poll received inbound calls, or link a ClawCall API key. Not for SMS, email, or international calls.
 version: 2.1.0
 homepage: https://clawcall.dev
 license: MIT-0
@@ -19,7 +19,7 @@ metadata: {"openclaw":{"requires":{"bins":["curl"]},"primaryEnv":"CLAWCALL_API_K
 
 # ClawCall
 
-ClawCall places real US phone calls in 42 languages and manages calling preferences and inbound answering on an active reserved number. Pass `language` upfront when placing a call in another language, because speech recognition is tuned strictly for the selected language and English. Service usage may incur charges under the user's ClawCall account (free trial of 30 calls or 30 minutes, whichever comes first; paid plans start at $8.99 a month). This installed skill is licensed MIT-0; service terms are at https://clawcall.dev/terms.
+ClawCall places real phone calls to US and Canadian numbers in 42 languages and manages calling preferences and inbound answering on an active reserved number. Pass `language` upfront when placing a call in another language, because speech recognition is tuned strictly for the selected language and English. Service usage may incur charges under the user's ClawCall account (free trial of 30 calls or 30 minutes, whichever comes first; paid plans start at $8.99 a month). This installed skill is licensed MIT-0; service terms are at https://clawcall.dev/terms.
 
 ## Fetch current instructions
 
