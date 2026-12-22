@@ -1,7 +1,7 @@
 ---
 name: clawcall
 description: Use when the user wants an AI agent to place a phone call to a US or Canadian number, call a business, handle hold or phone menus, confirm/reschedule/cancel/book/follow up/check an order, reach a real person, leave voicemail, connect the user into a live call, configure Telebee (formerly ClawCall) voice/personality/profile or inbound reserved-number answering, poll received inbound calls, or link a Telebee API key. Not for SMS, email, or international calls.
-version: 2.2.0
+version: 2.3.0
 homepage: https://telebee.ai
 license: MIT-0
 keywords:
@@ -15,12 +15,12 @@ keywords:
   - hermes
   - telebee
   - clawcall
-metadata: {"openclaw":{"requires":{"bins":["curl"]},"primaryEnv":"CLAWCALL_API_KEY","envVars":[{"name":"CLAWCALL_API_KEY","required":true,"description":"Telebee (formerly ClawCall) API key from Dashboard -> API keys at telebee.ai. Calls need one; sign up free to create it."}]},"hermes":{"mcpEndpoint":"https://api.clawcall.dev/mcp","transport":"streamable-http","auth":"oauth2-pkce-dcr","scopes":["calls:read","calls:write"],"guides":{"setup":"https://telebee.ai/guides/hermes-mcp","compare":"https://telebee.ai/compare/hermes-agent-phone-calls"}}}
+metadata: {"openclaw":{"requires":{"bins":["curl"]},"primaryEnv":"CLAWCALL_API_KEY","envVars":[{"name":"CLAWCALL_API_KEY","required":true,"description":"Telebee (formerly ClawCall) API key from Dashboard -> API keys at telebee.ai. Calls need one; sign up to create it."}]},"hermes":{"mcpEndpoint":"https://api.clawcall.dev/mcp","transport":"streamable-http","auth":"oauth2-pkce-dcr","scopes":["calls:read","calls:write"],"guides":{"setup":"https://telebee.ai/guides/hermes-mcp","compare":"https://telebee.ai/compare/hermes-agent-phone-calls"}}}
 ---
 
 # Telebee (formerly ClawCall)
 
-Telebee (formerly ClawCall) places real phone calls to US and Canadian numbers in 42 languages and manages calling preferences and inbound answering on an active reserved number. Pass `language` upfront when placing a call in another language, because speech recognition is tuned strictly for the selected language and English. Pass optional `time_zone` (IANA, such as `America/New_York`) for toll-free numbers or split area codes when you know the local time zone; unambiguous geographic numbers infer it automatically. Service usage may incur charges under the user's Telebee account (free trial of 30 calls or 30 minutes, whichever comes first; paid plans start at $8.99 a month). This installed skill is licensed MIT-0; service terms are at https://telebee.ai/terms.
+Telebee (formerly ClawCall) places real phone calls to US and Canadian numbers in 42 languages and manages calling preferences and inbound answering on an active reserved number. Pass `language` upfront when placing a call in another language, because speech recognition is tuned strictly for the selected language and English. Pass optional `time_zone` (IANA, such as `America/New_York`) for toll-free numbers or split area codes when you know the local time zone; unambiguous geographic numbers infer it automatically. Service usage may incur charges under the user's Telebee account (new personal accounts get a free trial, then $18.99 a month; accounts opened on an earlier plan keep it and its price). This installed skill is licensed MIT-0; service terms are at https://telebee.ai/terms.
 
 ## Fetch current instructions
 
