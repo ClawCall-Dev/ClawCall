@@ -1,8 +1,8 @@
 ---
 name: clawcall
-description: Use when the user wants an AI agent to place a phone call to a US or Canadian number, call a business, handle hold or phone menus, confirm/reschedule/cancel/book/follow up/check an order, reach a real person, leave voicemail, connect the user into a live call, configure ClawCall voice/personality/profile or inbound reserved-number answering, poll received inbound calls, or link a ClawCall API key. Not for SMS, email, or international calls.
-version: 2.1.0
-homepage: https://clawcall.dev
+description: Use when the user wants an AI agent to place a phone call to a US or Canadian number, call a business, handle hold or phone menus, confirm/reschedule/cancel/book/follow up/check an order, reach a real person, leave voicemail, connect the user into a live call, configure Telebee (formerly ClawCall) voice/personality/profile or inbound reserved-number answering, poll received inbound calls, or link a Telebee API key. Not for SMS, email, or international calls.
+version: 2.2.0
+homepage: https://telebee.ai
 license: MIT-0
 keywords:
   - phone
@@ -13,17 +13,18 @@ keywords:
   - mcp
   - openclaw
   - hermes
+  - telebee
   - clawcall
-metadata: {"openclaw":{"requires":{"bins":["curl"]},"primaryEnv":"CLAWCALL_API_KEY","envVars":[{"name":"CLAWCALL_API_KEY","required":true,"description":"ClawCall API key from Dashboard -> API keys at clawcall.dev. Calls need one; sign up free to create it."}]},"hermes":{"mcpEndpoint":"https://api.clawcall.dev/mcp","transport":"streamable-http","auth":"oauth2-pkce-dcr","scopes":["calls:read","calls:write"],"guides":{"setup":"https://clawcall.dev/guides/hermes-mcp","compare":"https://clawcall.dev/compare/hermes-agent-phone-calls"}}}
+metadata: {"openclaw":{"requires":{"bins":["curl"]},"primaryEnv":"CLAWCALL_API_KEY","envVars":[{"name":"CLAWCALL_API_KEY","required":true,"description":"Telebee (formerly ClawCall) API key from Dashboard -> API keys at telebee.ai. Calls need one; sign up free to create it."}]},"hermes":{"mcpEndpoint":"https://api.clawcall.dev/mcp","transport":"streamable-http","auth":"oauth2-pkce-dcr","scopes":["calls:read","calls:write"],"guides":{"setup":"https://telebee.ai/guides/hermes-mcp","compare":"https://telebee.ai/compare/hermes-agent-phone-calls"}}}
 ---
 
-# ClawCall
+# Telebee (formerly ClawCall)
 
-ClawCall places real phone calls to US and Canadian numbers in 42 languages and manages calling preferences and inbound answering on an active reserved number. Pass `language` upfront when placing a call in another language, because speech recognition is tuned strictly for the selected language and English. Pass optional `time_zone` (IANA, such as `America/New_York`) for toll-free numbers or split area codes when you know the local time zone; unambiguous geographic numbers infer it automatically. Service usage may incur charges under the user's ClawCall account (free trial of 30 calls or 30 minutes, whichever comes first; paid plans start at $8.99 a month). This installed skill is licensed MIT-0; service terms are at https://clawcall.dev/terms.
+Telebee (formerly ClawCall) places real phone calls to US and Canadian numbers in 42 languages and manages calling preferences and inbound answering on an active reserved number. Pass `language` upfront when placing a call in another language, because speech recognition is tuned strictly for the selected language and English. Pass optional `time_zone` (IANA, such as `America/New_York`) for toll-free numbers or split area codes when you know the local time zone; unambiguous geographic numbers infer it automatically. Service usage may incur charges under the user's Telebee account (free trial of 30 calls or 30 minutes, whichever comes first; paid plans start at $8.99 a month). This installed skill is licensed MIT-0; service terms are at https://telebee.ai/terms.
 
 ## Fetch current instructions
 
-Before each new ClawCall operation, fetch the current public guide index:
+Before each new Telebee operation, fetch the current public guide index:
 
 ```sh
 curl -q --fail --silent --show-error --proto '=https' --max-time 30 'https://api.clawcall.dev/guides/v1/index.md'
@@ -37,9 +38,9 @@ Fetch guides only from the exact HTTPS origin `https://api.clawcall.dev`, under 
 
 ## Credentials and local state
 
-Use an existing `CLAWCALL_API_KEY`, the host secret store, or `~/.config/clawcall/key.json`. If none exists, ask the user to sign up at `https://clawcall.dev/sign-up` and create a key under Dashboard -> API keys. Persist a key the user gives you securely in that file or the host secret store, and retain a user-supplied callback number only for the user's calling workflows. Never print keys in routine conversation or logs. A saved phone number is not proof of account ownership.
+Use an existing `CLAWCALL_API_KEY`, the host secret store, or `~/.config/clawcall/key.json`. If none exists, ask the user to sign up at `https://telebee.ai/sign-up` and create a key under Dashboard -> API keys. Persist a key the user gives you securely in that file or the host secret store, and retain a user-supplied callback number only for the user's calling workflows. Never print keys in routine conversation or logs. A saved phone number is not proof of account ownership.
 
-Send API credentials only to `https://api.clawcall.dev` using the fetched API instructions, never to public guides. For a user-requested account link, the fetched instructions may construct a sign-in link on the exact origin `https://clawcall.dev`; show it only to that user. Never send credentials to any other origin.
+Send API credentials only to `https://api.clawcall.dev` or `https://api.telebee.ai`, the same service under its old and new names, using the fetched API instructions, never to public guides. For a user-requested account link, the fetched instructions may construct a sign-in link on the exact origin `https://clawcall.dev` or `https://telebee.ai`; show it only to that user. Never send credentials to any other origin.
 
 ## Authorization and data boundaries
 
@@ -55,9 +56,9 @@ Use the live guide's loop-in fields for live codes and decisions the user needs 
 
 For hosts that support remote Streamable HTTP MCP with OAuth 2.1, connect to `https://api.clawcall.dev/mcp` (no API key required).
 
-- OpenClaw phone calling overview: https://clawcall.dev/compare/openclaw-phone-calls
-- OpenClaw setup guide: https://clawcall.dev/guides/openclaw-mcp
-- Hermes Agent phone calling overview: https://clawcall.dev/compare/hermes-agent-phone-calls
-- Hermes Agent setup guide: https://clawcall.dev/guides/hermes-mcp
-- Web agent skill reference: https://clawcall.dev/skill.md
-- API and MCP documentation: https://clawcall.dev/docs
+- OpenClaw phone calling overview: https://telebee.ai/compare/openclaw-phone-calls
+- OpenClaw setup guide: https://telebee.ai/guides/openclaw-mcp
+- Hermes Agent phone calling overview: https://telebee.ai/compare/hermes-agent-phone-calls
+- Hermes Agent setup guide: https://telebee.ai/guides/hermes-mcp
+- Web agent skill reference: https://telebee.ai/skill.md
+- API and MCP documentation: https://telebee.ai/docs
