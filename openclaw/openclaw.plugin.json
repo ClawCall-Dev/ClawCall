@@ -1,7 +1,7 @@
 {
   "id": "clawcall",
   "name": "ClawCall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Place real US and Canadian phone calls from OpenClaw via ClawCall's hosted OAuth MCP server. Navigates phone menus, waits on hold, speaks 42 languages, and returns transcripts.",
   "categories": [
     "voice"

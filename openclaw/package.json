@@ -1,6 +1,6 @@
 {
   "name": "@clawcall-dev/clawcall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Place real US and Canadian phone calls from OpenClaw through ClawCall's hosted OAuth MCP server. Navigates phone menus, waits on hold, rings you in for decisions, and returns transcripts.",
   "type": "module",
   "license": "MIT",

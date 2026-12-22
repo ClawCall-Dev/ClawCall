@@ -9,8 +9,8 @@ ClawCall is a remote MCP server that lets an AI agent make real phone calls. Add
 https://api.clawcall.dev/mcp
 ```
 
-- **No API key, no carrier account, no number to buy.** The connector signs in with OAuth 2.1, and calls go out from ClawCall's numbers.
-- **Flat price.** Unlimited calls to US and Canadian numbers for $8.99 a month, with no per-minute charges. Unlimited means fair use, not bulk or automated outreach. The free trial is 30 calls or 30 minutes, whichever comes first, with no credit card.
+- **No API key, no carrier account, no number to buy.** The connector signs in with OAuth 2.1, and new accounts get their own US number.
+- **Flat price.** Unlimited calls to US and Canadian numbers for $18.99 a month, with no per-minute charges. Unlimited means fair use, not bulk or automated outreach; the exact limits are in the [pricing FAQ](https://clawcall.dev/pricing#pricing-faq). The free trial is 14 days, 30 calls or 60 minutes, whichever comes first, counting calls you make and calls you get. Sign-up asks for a card, and some people can skip that step. With a card on file, the plan starts and charges $18.99 when the trial ends, which is sooner if it's used up.
 - **It makes the call itself.** A voice agent holds the conversation in any of 42 languages. You do not build or host a voice pipeline.
 
 ## Quick start
@@ -46,7 +46,7 @@ On a call, ClawCall:
 - speaks any of 42 languages, set when you place the call, and moves between that language and English
 - rings you into the call when a decision, a one-time code or a payment detail is yours to give
 - leaves a voicemail when told to
-- answers calls to your own reserved number and takes messages, on the Unlimited Reserve Plus plan
+- answers calls to your own reserved number and takes messages, on the Personal plan, or Unlimited Reserve Plus on an older account
 
 ## How ClawCall compares
 
@@ -54,7 +54,7 @@ Ways to give an AI agent a phone, from each vendor's own docs and pricing pages 
 
 | | Connect | Your own number or carrier | Price for US calls | Phone menus and hold | Calls to |
 | --- | --- | --- | --- | --- | --- |
-| **ClawCall** | Remote MCP, OAuth sign-in | Not needed | Flat $8.99/month, unlimited; free trial of 30 calls or 30 minutes | Both | US and Canadian numbers |
+| **ClawCall** | Remote MCP, OAuth sign-in | Not needed | Flat $18.99/month, unlimited under fair use; free trial of 14 days, 30 calls or 60 minutes | Both | US and Canadian numbers |
 | [AgentPhone](https://agentphone.ai/pricing) | Remote MCP with OAuth or an API key | Buy a number, $3/month each | $0.22/min with its hosted voice agent, $0.13/min with your own; $5 starting credit | Keypad presses stated; hold not stated | Not stated (its numbers are US and Canada) |
 | [Vapi](https://vapi.ai/pricing) | Remote MCP, OAuth sign-in | Outbound calls need a number imported from Twilio, Telnyx or another carrier ([docs](https://docs.vapi.ai/phone-calling.md)) | $0.05/min platform fee plus model, voice and transcription costs | Keypad presses stated; hold not stated | Depends on the number you import; international calls stated |
 | [Bland](https://www.bland.ai/pricing) | Remote MCP with OAuth or an API key | Not needed; shared number, or a dedicated one on its Agent Phone Plan | $0.14/min on the Start plan, or the Agent Phone Plan: unlimited US and Canada calls for $9.99 the first month, then $19.99/month | Phone menus stated; hold not stated | US and Canada on the Agent Phone Plan; other countries from credits |
@@ -62,7 +62,7 @@ Ways to give an AI agent a phone, from each vendor's own docs and pricing pages 
 | [call4me](https://call4.me/pricing) | Remote MCP, Google or X sign-in or an API key | Not needed | $0.25/min from pickup, $0.125/min on hold | Both | US, Canada, EU, UK and more |
 | [OsmO](https://getosmo.app/mcp) | Remote MCP, sign-in by text message | Not needed | 3 credits per answered call, 50 free credits ([details](https://getosmo.app/ai-calls/mcp-phone-calls-for-agents)) | Both | US, UK, India, Canada, Australia |
 
-What that means for 100 five-minute calls a month (500 minutes) at each published rate: $113 on AgentPhone's hosted agent with one number, at least $70 on Bland's Start plan or $19.99 on its Agent Phone Plan, up to $125 on call4me (its hold time bills at half rate), and $8.99 on ClawCall.
+What that means for 60 five-minute calls a month (300 minutes) at each published rate: $69 on AgentPhone's hosted agent with one number, at least $42 on Bland's Start plan or $19.99 on its Agent Phone Plan, up to $75 on call4me (its hold time bills at half rate), and $18.99 on ClawCall.
 
 Where ClawCall is the wrong choice:
 
@@ -74,10 +74,10 @@ Where ClawCall is the wrong choice:
 
 | Plan | Price | What you get |
 | --- | --- | --- |
-| Free trial | $0 | 30 calls or 30 minutes, whichever comes first |
-| Unlimited | $8.99/month | Unlimited outbound calls to US and Canadian numbers from shared ClawCall numbers |
-| Unlimited Reserve | $14.99/month | Adds your own reserved US number as caller ID |
-| Unlimited Reserve Plus | $18.99/month | Adds an AI that answers calls to your number |
+| Free trial | $0 | The full plan for 14 days, 30 calls or 60 minutes, whichever comes first, counting calls you make and calls you get |
+| Personal | $18.99/month | Unlimited calls to US and Canadian numbers under fair use, your own US number, and an AI that answers calls to it |
+
+Sign-up asks for a card, and some people can skip that step. With a card on file, the plan starts and charges $18.99 when the trial ends, which is sooner if it's used up. Accounts opened on an earlier plan keep it and its price.
 
 Current details: [clawcall.dev/pricing](https://clawcall.dev/pricing).
 

@@ -1,6 +1,6 @@
 {
   "name": "@clawcall/pi-durable",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Crash-safe, suspendable ClawCall voice-calling extension for persistent Pi Durable agents (Node, Bun, Cloudflare Durable Objects).",
   "type": "module",
   "license": "MIT",

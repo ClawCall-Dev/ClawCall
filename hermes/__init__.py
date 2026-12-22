@@ -17,7 +17,7 @@ except ImportError:  # pragma: no cover - direct module loading by the Hermes pl
     from policy import DEFAULT_MCP_SERVERS, build_directive, clawcall_tool
 
 PLUGIN_NAME = "clawcall"
-PLUGIN_VERSION = "2.0.0"
+PLUGIN_VERSION = "2.0.1"
 MCP_URL = "https://api.clawcall.dev/mcp"
 
 

@@ -1,6 +1,6 @@
 {
   "name": "clawcall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Place real phone calls, handle phone menus and hold queues, bridge the user into a live call, and retrieve call results through ClawCall's hosted MCP server.",
   "author": {
     "name": "ClawCall",

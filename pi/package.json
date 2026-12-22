@@ -1,6 +1,6 @@
 {
   "name": "@clawcall/pi",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Pi coding agent extension for ClawCall: place real US +1 phone calls via ClawCall's hosted OAuth MCP server with local US/+1 safety guards and confirmation prompts.",
   "type": "module",
   "license": "MIT",

@@ -1,7 +1,7 @@
 ---
 name: clawcall
 description: Place real US +1 phone calls through ClawCall's MCP tools (mcp__clawcall__*), stay on the call with track_call, and answer the phone agent's live questions. Not for non-US calls.
-version: 2.0.0
+version: 2.0.1
 homepage: https://clawcall.dev
 license: MIT
 metadata: {"hermes":{"plugin":"clawcall","mcp_url":"https://api.clawcall.dev/mcp","auth":"oauth","scopes":["calls:read","calls:write"]}}
@@ -41,7 +41,7 @@ Replies on `track_call` run without a prompt: they answer questions inside a cal
 
 ## Inbound calls
 
-On Reserve Plus or business lines, read `get_calling_guide` with `topic: "inbound"` and `call_format: "structured"` (and `topic: "webhooks"` with `call_format: "structured"` if using webhooks) before setting up incoming answering.
+On the Personal plan, Unlimited Reserve Plus or business lines, read `get_calling_guide` with `topic: "inbound"` and `call_format: "structured"` (and `topic: "webhooks"` with `call_format: "structured"` if using webhooks) before setting up incoming answering.
 
 - Live lookups (`lookups: true` on a contact group) require an active listener connected via MCP Events (`inbound_call.started`) or a webhook (`connect_webhook` handling `call.started`) that calls `track_call` right away when a call arrives and has real access to the tools or memory it needs (never a stub that replies with a canned fallback).
 - If no live listener is running, set `lookups: false` on each answering contact group (not `Passthrough`) with `save_group` so incoming callers are not kept waiting on unanswered lookups.
@@ -63,4 +63,4 @@ On Reserve Plus or business lines, read `get_calling_guide` with `topic: "inboun
 - 42 languages: pass `language` when the other side prefers one other than English.
 - Texting exists only on ClawCall business lines, through the business MCP endpoint (`https://api.clawcall.dev/mcp/business`). The personal endpoint has no texting tools.
 - The phone agent says it is an AI when asked.
-- Free trial: 30 calls or 30 minutes, whichever comes first, no card. Plans: $8.99/mo Unlimited, $14.99/mo Unlimited Reserve (your own number), $18.99/mo Unlimited Reserve Plus (also answers calls to that number).
+- Free trial: 14 days, 30 calls or 60 minutes, whichever comes first, counting calls you make and calls you get. Then the Personal plan is $18.99/mo: unlimited calls, your own number, and an assistant that answers it. Sign-up asks for a card, and some people can skip that step. With a card on file, the plan starts and charges $18.99 when the trial ends, which is sooner if it's used up. Accounts opened on an earlier plan keep it and its price. `get_balance` says which plan this account has and what is left; go by that, not by this line.

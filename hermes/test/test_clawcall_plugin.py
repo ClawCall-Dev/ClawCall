@@ -415,7 +415,7 @@ class RegistrationTests(unittest.TestCase):
 
         manifest = yaml.safe_load((PLUGIN_DIR / "plugin.yaml").read_text())
         catalog = yaml.safe_load((PLUGIN_DIR / "plugin-catalog-entry.yaml").read_text())
-        self.assertEqual(manifest["version"], "2.0.0")
+        self.assertEqual(manifest["version"], "2.0.1")
         self.assertEqual(manifest["version"], hc.PLUGIN_VERSION)
         self.assertEqual(catalog["version"], manifest["version"])
         self.assertEqual(catalog["requires_hermes"], manifest["requires_hermes"])

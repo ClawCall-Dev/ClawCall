@@ -17,7 +17,7 @@ The first use opens ClawCall's OAuth 2.1 sign-in. Users sign in to their ClawCal
 - `calls:read`: call status, transcripts, recordings, history, plan, and guides.
 - `calls:write`: placing, steering, and ending calls, and saving call settings.
 
-No API key, secret, environment variable, hook, or executable ships with this plugin. New accounts get 30 calls or 30 minutes free, whichever comes first, with no card.
+No API key, secret, environment variable, hook, or executable ships with this plugin. New accounts get a free trial of 14 days, 30 calls or 60 minutes, whichever comes first, counting calls you make and calls you get. Then the Personal plan is $18.99/mo: unlimited calls, your own number, and an assistant that answers it. Sign-up asks for a card, and some people can skip that step. With a card on file, the plan starts and charges $18.99 when the trial ends, which is sooner if it's used up. Accounts opened on an earlier plan keep it and its price.
 
 ## Network access
 

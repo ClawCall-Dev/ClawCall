@@ -40,13 +40,13 @@ Test safely without placing a call:
 | `list_calls` | List recent outbound and inbound calls |
 | `get_recording` | Get a temporary recording URL when available |
 | `hangup_call` | End a queued or live call |
-| `get_call_settings` / `update_call_settings` | Read or update voice, greeting, and Reserve Plus inbound settings |
+| `get_call_settings` / `update_call_settings` | Read or update voice, greeting, and inbound answering settings (the Personal plan, or Unlimited Reserve Plus on an older account) |
 | `connect_webhook` | Connect an agent webhook URL for call events |
 
 ## Pricing, limits, and third-party disclosure
 
-- **Free trial:** 30 calls or 30 minutes, whichever comes first, no credit card required.
-- **Paid plans:** $8.99/mo Unlimited (outbound calls from shared numbers), $14.99/mo Unlimited Reserve (private reserved US caller ID), $18.99/mo Unlimited Reserve Plus (adds AI inbound answering on that reserved number).
+- **Free trial:** 14 days, 30 calls or 60 minutes, whichever comes first, counting calls you make and calls you get. Sign-up asks for a card, and some people can skip that step. With a card on file, the plan starts and charges $18.99 when the trial ends, which is sooner if it's used up.
+- **Personal plan:** $18.99/mo for unlimited calls, your own number, and an assistant that answers it. Accounts opened on an earlier plan keep it and its price.
 - **Limits:** US and Canadian +1 phone numbers only. 42 spoken languages. One outbound call at a time per account. Fair use applies; no bulk or automated outreach. No SMS.
 - **Privacy and retention:** Authorizing this plugin sends destination numbers, call instructions, and call settings over HTTPS to `https://api.clawcall.dev/mcp`. The plugin writes no transcripts, recordings, or phone logs to local disk. On ClawCall's servers, recordings are deleted 10 minutes after a call ends and transcripts are deleted after 7 days. ClawCall makes no HIPAA, PCI, or SOC 2 compliance claims and states it is an AI when asked on a call.
 

@@ -37,8 +37,8 @@ Test safely without placing a call:
 
 ## Pricing, limits, and third-party disclosure
 
-- **Free trial:** 30 calls or 30 minutes, whichever comes first, no credit card required.
-- **Paid plans:** $8.99/mo Unlimited, $14.99/mo Unlimited Reserve (private US caller ID), $18.99/mo Unlimited Reserve Plus (adds AI inbound answering).
+- **Free trial:** 14 days, 30 calls or 60 minutes, whichever comes first, counting calls you make and calls you get. Sign-up asks for a card, and some people can skip that step. With a card on file, the plan starts and charges $18.99 when the trial ends, which is sooner if it's used up.
+- **Personal plan:** $18.99/mo for unlimited calls, your own number, and an assistant that answers it. Accounts opened on an earlier plan keep it and its price.
 - **Limits:** US +1 numbers only, 42 spoken languages, one outbound call at a time per account, fair use applies, no SMS.
 - **Privacy:** Authorizing `clawcall` sends destination numbers, call instructions, and settings to `https://api.clawcall.dev/mcp`. The extension stores no transcripts or recordings on disk. Recordings delete after 10 minutes and transcripts delete after 7 days on ClawCall's servers.
 

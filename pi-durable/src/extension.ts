@@ -139,7 +139,7 @@ export function createClawCallExtension(options: ClawCallExtensionOptions): Exte
       questions: opt(arr(str(), { description: "Specific questions to ask on the call." })),
       language: opt(str({ description: "Spoken language code among ClawCall's 25 supported languages." })),
       voice: opt(str({ description: "ClawCall voice name (eric, jessica, sarah, chris)." })),
-      from: opt(str({ description: "Optional reserved US +1 caller ID on Unlimited Reserve / Plus." })),
+      from: opt(str({ description: "Optional reserved US +1 caller ID, on a plan that includes a number." })),
       voicemail: opt(str({ description: "Optional voicemail message to leave if unanswered." })),
       delegation: opt(bool({ description: "Enable live mid-call delegation questions back to the agent." })),
     }),
@@ -306,7 +306,7 @@ export function createClawCallExtension(options: ClawCallExtensionOptions): Exte
 
   const getCallSettings = defineTool({
     name: "clawcall_get_call_settings",
-    description: "Read ClawCall voice, greeting, and Reserve Plus inbound answering settings.",
+    description: "Read ClawCall voice, greeting, and inbound answering settings.",
     parameters: obj({}),
     replay: "safe",
     async execute(_args, _api, context) {

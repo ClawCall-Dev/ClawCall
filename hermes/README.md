@@ -7,7 +7,7 @@ This plugin adds no tools and holds no credentials. It adds two things on top of
 - a `pre_tool_call` hook that checks every ClawCall tool call before Hermes sends it, and
 - the `clawcall` skill, which teaches Hermes the call loop.
 
-Free trial: 30 calls or 30 minutes, whichever comes first, no credit card required. Paid plans: $8.99/mo Unlimited (outbound calls), $14.99/mo Unlimited Reserve (adds your own number), $18.99/mo Unlimited Reserve Plus (also answers calls to that number). Fair use applies; no bulk or automated outreach. US +1 numbers only. 42 languages. One outbound call at a time per account.
+Free trial: 14 days, 30 calls or 60 minutes, whichever comes first, counting calls you make and calls you get. Then the Personal plan is $18.99/mo: unlimited calls, your own number, and an assistant that answers it. Sign-up asks for a card, and some people can skip that step. With a card on file, the plan starts and charges $18.99 when the trial ends, which is sooner if it's used up. Accounts opened on an earlier plan keep it and its price. Fair use applies; no bulk or automated outreach. US +1 numbers only. 42 languages. One outbound call at a time per account.
 
 ## Setup
 

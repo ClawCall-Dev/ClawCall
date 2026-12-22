@@ -1,7 +1,7 @@
 ---
 name: clawcall
-description: Use when the user wants Pi to place a real US +1 phone call, navigate phone menus, wait on hold, speak in one of 42 languages, leave voicemail, loop the user into a live call, manage ClawCall voice or Reserve Plus inbound settings, or inspect call transcripts. Not for SMS, email, or non-US numbers.
-version: 1.0.0
+description: Use when the user wants Pi to place a real US +1 phone call, navigate phone menus, wait on hold, speak in one of 42 languages, leave voicemail, loop the user into a live call, manage ClawCall voice or inbound answering settings, or inspect call transcripts. Not for SMS, email, or non-US numbers.
+version: 1.0.1
 homepage: https://clawcall.dev
 license: MIT
 ---
@@ -30,5 +30,5 @@ If the `clawcall` MCP server is not signed in yet, instruct the user to run `/mc
 ## Service limits and pricing
 
 - US +1 numbers only (no Canada or international numbers). No SMS. 42 spoken languages. One outbound call at a time per account.
-- Free trial of 30 calls or 30 minutes, whichever comes first, no credit card required. Paid plans start at $8.99/mo Unlimited, $14.99/mo Unlimited Reserve, and $18.99/mo Unlimited Reserve Plus. Fair use applies.
+- Free trial: 14 days, 30 calls or 60 minutes, whichever comes first, counting calls you make and calls you get. Then the Personal plan is $18.99/mo: unlimited calls, your own number, and an assistant that answers it. Sign-up asks for a card, and some people can skip that step. With a card on file, the plan starts and charges $18.99 when the trial ends, which is sooner if it's used up. Accounts opened on an earlier plan keep it and its price. `get_balance` says which plan this account has and what is left; go by that, not by this line. Fair use applies.
 - Recordings delete after 10 minutes and transcripts after 7 days. ClawCall states it is an AI when asked on a call.
